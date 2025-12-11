@@ -1,0 +1,89 @@
+config:
+  target: "http://localhost:8082"
+  plugins:
+    expect: {}
+#  phases:
+#    # 1) 30초 동안 arrivalRate 0 → 1000 으로 증가 (ramp-up)
+#    - duration: 30
+#      arrivalRate: 0
+#      rampTo: 50
+#      name: "Ramp-up 30s"
+#
+#    # 2) 60초 동안 arrivalRate 1000 유지 (Hold)
+#    - duration: 60
+#      arrivalRate: 50
+#      name: "Hold 60s"
+#
+#    # 3) 30초 동안 arrivalRate 1000 → 0 (ramp-down)
+#    - duration: 30
+#      arrivalRate: 50
+#      rampTo: 0
+#      name: "Ramp-down 30s"
+  phases:
+    - duration: 1
+      arrivalRate: 1
+
+  processor: "../data/auth.js"
+
+  variables:
+    productId: 4
+
+scenarios:
+  - name: "1:1 ChatRoom Create + RSocket JOIN + Stream + Message Loop"
+    flow:
+      # 0) JWT + memberId 적용
+      - function: "pickAuth"
+      - log: "Using memberId={{ memberId }} token={{ token }}"
+
+      # 1) HTTP: 채팅방 생성
+      - post:
+          url: "/api/chat/one-to-one/{{ productId }}"
+          headers:
+            Authorization: "Bearer {{ token }}"
+          capture:
+            - json: "$.data.chatId"
+              as: "chatId"
+
+      - log: "ChatRoom created → chatId={{ chatId }}"
+
+      # 2) WebSocket (RSocket route 기반)
+      - ws:
+          url: "ws://localhost:7070/rs"
+          subprotocols: ["rsocket"]
+
+          flow:
+            # JOIN
+            - send:
+                text: >
+                  {"route":"chat.join","data":{"type":"JOIN","chatId":{{ chatId }},"senderId":{{ memberId }},"timestamp":{{ timestamp }}}}
+            - log: "✔ JOIN sent"
+
+            # STREAM 구독
+            - send:
+                text: >
+                  {"route":"chat.stream.{{ chatId }}","data":null}
+            - log: "✔ STREAM subscribe sent"
+
+
+            # SEND
+            - send:
+                text: >
+                  {"route":"chat.send","data":{"type":"SEND","chatId":{{ chatId }},"senderId":{{ memberId }},"content":"hello","timestamp":{{ timestamp }}}}
+            - log: "✔ SEND sent"
+
+            - expect:
+                received:
+                  - matches: "hello test"
+
+                  - log: "🎉 SUCCESS — STREAM received my message!"
+
+            # 메시지 반복 발송
+#            - loop:
+#                - send:
+#                    text: >
+#                      {"route":"chat.send","data":{"type":"SEND","chatId":{{ chatId }},"senderId":{{ memberId }},"content":"hello load test","timestamp":{{ timestamp }}}}
+#                - think: 1
+#              count: 60
+
+            # 종료
+            - close

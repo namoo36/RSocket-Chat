@@ -1,0 +1,215 @@
+{
+  "aggregate": {
+    "counters": {
+      "vusers.created_by_name.1:1 ChatRoom Create + RSocket JOIN + Stream + Message Loop": 1,
+      "vusers.created": 1,
+      "http.requests": 1,
+      "http.codes.201": 1,
+      "http.responses": 1,
+      "http.downloaded_bytes": 133,
+      "plugins.metrics-by-endpoint./api/chat/one-to-one/{{ productId }}.codes.201": 1,
+      "errors.Invalid URL - ws://localhost:7070/rs": 1,
+      "vusers.failed": 1
+    },
+    "rates": {
+      "http.request_rate": 1
+    },
+    "firstCounterAt": 1765007472753,
+    "firstHistogramAt": 1765007472850,
+    "lastCounterAt": 1765007472854,
+    "lastHistogramAt": 1765007472853,
+    "firstMetricAt": 1765007472753,
+    "lastMetricAt": 1765007472854,
+    "period": 1765007470000,
+    "summaries": {
+      "http.response_time": {
+        "min": 70,
+        "max": 70,
+        "count": 1,
+        "mean": 70,
+        "p50": 70.1,
+        "median": 70.1,
+        "p75": 70.1,
+        "p90": 70.1,
+        "p95": 70.1,
+        "p99": 70.1,
+        "p999": 70.1
+      },
+      "http.response_time.2xx": {
+        "min": 70,
+        "max": 70,
+        "count": 1,
+        "mean": 70,
+        "p50": 70.1,
+        "median": 70.1,
+        "p75": 70.1,
+        "p90": 70.1,
+        "p95": 70.1,
+        "p99": 70.1,
+        "p999": 70.1
+      },
+      "plugins.metrics-by-endpoint.response_time./api/chat/one-to-one/{{ productId }}": {
+        "min": 70,
+        "max": 70,
+        "count": 1,
+        "mean": 70,
+        "p50": 70.1,
+        "median": 70.1,
+        "p75": 70.1,
+        "p90": 70.1,
+        "p95": 70.1,
+        "p99": 70.1,
+        "p999": 70.1
+      }
+    },
+    "histograms": {
+      "http.response_time": {
+        "min": 70,
+        "max": 70,
+        "count": 1,
+        "mean": 70,
+        "p50": 70.1,
+        "median": 70.1,
+        "p75": 70.1,
+        "p90": 70.1,
+        "p95": 70.1,
+        "p99": 70.1,
+        "p999": 70.1
+      },
+      "http.response_time.2xx": {
+        "min": 70,
+        "max": 70,
+        "count": 1,
+        "mean": 70,
+        "p50": 70.1,
+        "median": 70.1,
+        "p75": 70.1,
+        "p90": 70.1,
+        "p95": 70.1,
+        "p99": 70.1,
+        "p999": 70.1
+      },
+      "plugins.metrics-by-endpoint.response_time./api/chat/one-to-one/{{ productId }}": {
+        "min": 70,
+        "max": 70,
+        "count": 1,
+        "mean": 70,
+        "p50": 70.1,
+        "median": 70.1,
+        "p75": 70.1,
+        "p90": 70.1,
+        "p95": 70.1,
+        "p99": 70.1,
+        "p999": 70.1
+      }
+    }
+  },
+  "intermediate": [
+    {
+      "counters": {
+        "vusers.created_by_name.1:1 ChatRoom Create + RSocket JOIN + Stream + Message Loop": 1,
+        "vusers.created": 1,
+        "http.requests": 1,
+        "http.codes.201": 1,
+        "http.responses": 1,
+        "http.downloaded_bytes": 133,
+        "plugins.metrics-by-endpoint./api/chat/one-to-one/{{ productId }}.codes.201": 1,
+        "errors.Invalid URL - ws://localhost:7070/rs": 1,
+        "vusers.failed": 1
+      },
+      "rates": {
+        "http.request_rate": 1
+      },
+      "http.request_rate": null,
+      "firstCounterAt": 1765007472753,
+      "firstHistogramAt": 1765007472850,
+      "lastCounterAt": 1765007472854,
+      "lastHistogramAt": 1765007472853,
+      "firstMetricAt": 1765007472753,
+      "lastMetricAt": 1765007472854,
+      "period": "1765007470000",
+      "summaries": {
+        "http.response_time": {
+          "min": 70,
+          "max": 70,
+          "count": 1,
+          "mean": 70,
+          "p50": 70.1,
+          "median": 70.1,
+          "p75": 70.1,
+          "p90": 70.1,
+          "p95": 70.1,
+          "p99": 70.1,
+          "p999": 70.1
+        },
+        "http.response_time.2xx": {
+          "min": 70,
+          "max": 70,
+          "count": 1,
+          "mean": 70,
+          "p50": 70.1,
+          "median": 70.1,
+          "p75": 70.1,
+          "p90": 70.1,
+          "p95": 70.1,
+          "p99": 70.1,
+          "p999": 70.1
+        },
+        "plugins.metrics-by-endpoint.response_time./api/chat/one-to-one/{{ productId }}": {
+          "min": 70,
+          "max": 70,
+          "count": 1,
+          "mean": 70,
+          "p50": 70.1,
+          "median": 70.1,
+          "p75": 70.1,
+          "p90": 70.1,
+          "p95": 70.1,
+          "p99": 70.1,
+          "p999": 70.1
+        }
+      },
+      "histograms": {
+        "http.response_time": {
+          "min": 70,
+          "max": 70,
+          "count": 1,
+          "mean": 70,
+          "p50": 70.1,
+          "median": 70.1,
+          "p75": 70.1,
+          "p90": 70.1,
+          "p95": 70.1,
+          "p99": 70.1,
+          "p999": 70.1
+        },
+        "http.response_time.2xx": {
+          "min": 70,
+          "max": 70,
+          "count": 1,
+          "mean": 70,
+          "p50": 70.1,
+          "median": 70.1,
+          "p75": 70.1,
+          "p90": 70.1,
+          "p95": 70.1,
+          "p99": 70.1,
+          "p999": 70.1
+        },
+        "plugins.metrics-by-endpoint.response_time./api/chat/one-to-one/{{ productId }}": {
+          "min": 70,
+          "max": 70,
+          "count": 1,
+          "mean": 70,
+          "p50": 70.1,
+          "median": 70.1,
+          "p75": 70.1,
+          "p90": 70.1,
+          "p95": 70.1,
+          "p99": 70.1,
+          "p999": 70.1
+        }
+      }
+    }
+  ]
+}
